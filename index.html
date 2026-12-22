@@ -6,7 +6,7 @@
 
     <title>Aaldios Convert - Free PDF, JPG & PNG Converter</title>
 
-    <meta name="description" content="Aaldios Convert adalah tools online gratis untuk convert PDF, JPG, PNG, compress image dan mengelola dokumen dengan mudah.">
+    <meta name="description" content="Aaldios Convert menyediakan tools online gratis untuk convert PDF, JPG, PNG, compress image dan mengelola dokumen dengan mudah.">
 
     <meta name="theme-color" content="#ffffff">
 
@@ -22,296 +22,341 @@
 
 <body>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
-        <div class="container nav-content">
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="container nav-content">
 
-            <a href="#" class="logo">
-                <span class="logo-icon">A</span>
-                <span>Aaldios<span class="logo-blue">Convert</span></span>
+        <a href="#" class="logo">
+            <span class="logo-icon">A</span>
+            <span>Aaldios <span class="logo-blue">Convert</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#pdf-tools">PDF Tools</a>
+            <a href="#image-tools">Image Tools</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#tools" class="nav-button">
+            Explore Tools ↗
+        </a>
+
+    </div>
+</header>
+
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-decoration decoration-one"></div>
+    <div class="hero-decoration decoration-two"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            FREE ONLINE FILE CONVERTER
+        </div>
+
+        <h1>
+            Convert Your Files.
+            <span class="gradient-text">
+                Simplify Your Life.
+            </span>
+        </h1>
+
+        <p class="hero-description">
+            Convert, compress, and manage your PDF and image
+            files easily. Fast, simple, and free to use.
+        </p>
+
+        <div class="search-box">
+
+            <span class="search-icon">⌕</span>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search PDF, JPG, PNG tools..."
+            >
+
+            <button id="searchButton">
+                Search
+            </button>
+
+        </div>
+
+        <div class="hero-features">
+            <span>✓ Free to use</span>
+            <span>✓ Easy to use</span>
+            <span>✓ No registration</span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- POPULAR TOOLS -->
+<section class="tools-section" id="tools">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-label">GET STARTED</span>
+                <h2>Popular Tools</h2>
+                <p>Everything you need to manage your files.</p>
+            </div>
+
+            <span class="tools-count">06 TOOLS</span>
+
+        </div>
+
+
+        <div class="tools-grid">
+
+            <a href="tools/jpg-to-pdf.html"
+               class="tool-card"
+               data-name="jpg to pdf image converter">
+
+                <div class="tool-icon icon-red">JPG</div>
+
+                <h3>JPG to PDF</h3>
+
+                <p>Convert JPG images into PDF documents.</p>
+
+                <span class="tool-arrow">↗</span>
+
             </a>
 
-            <nav class="nav-links">
-                <a href="#pdf-tools">PDF Tools</a>
-                <a href="#image-tools">Image Tools</a>
-                <a href="#about">About</a>
-            </nav>
 
-            <a href="#tools" class="nav-button">
-                Explore Tools <span>↗</span>
+            <a href="tools/pdf-to-jpg.html"
+               class="tool-card"
+               data-name="pdf to jpg image converter">
+
+                <div class="tool-icon icon-purple">PDF</div>
+
+                <h3>PDF to JPG</h3>
+
+                <p>Convert PDF pages into JPG images.</p>
+
+                <span class="tool-arrow">↗</span>
+
+            </a>
+
+
+            <a href="tools/png-to-jpg.html"
+               class="tool-card"
+               data-name="png to jpg image converter">
+
+                <div class="tool-icon icon-blue">PNG</div>
+
+                <h3>PNG to JPG</h3>
+
+                <p>Convert PNG images into JPG format.</p>
+
+                <span class="tool-arrow">↗</span>
+
+            </a>
+
+
+            <a href="tools/jpg-to-png.html"
+               class="tool-card"
+               data-name="jpg to png image converter">
+
+                <div class="tool-icon icon-orange">JPG</div>
+
+                <h3>JPG to PNG</h3>
+
+                <p>Convert JPG images into PNG format.</p>
+
+                <span class="tool-arrow">↗</span>
+
+            </a>
+
+
+            <a href="tools/compress-pdf.html"
+               class="tool-card"
+               data-name="compress pdf reduce pdf size">
+
+                <div class="tool-icon icon-green">PDF</div>
+
+                <h3>Compress PDF</h3>
+
+                <p>Reduce PDF file size more easily.</p>
+
+                <span class="tool-arrow">↗</span>
+
+            </a>
+
+
+            <a href="tools/compress-image.html"
+               class="tool-card"
+               data-name="compress image jpg png">
+
+                <div class="tool-icon icon-pink">IMG</div>
+
+                <h3>Compress Image</h3>
+
+                <p>Reduce image size while maintaining quality.</p>
+
+                <span class="tool-arrow">↗</span>
+
             </a>
 
         </div>
-    </header>
 
+        <p class="no-results" id="noResults">
+            No tools found. Try another keyword.
+        </p>
 
-    <!-- HERO -->
-    <main>
+    </div>
+</section>
 
-        <section class="hero">
 
-            <div class="hero-decoration decoration-one"></div>
-            <div class="hero-decoration decoration-two"></div>
+<!-- PDF TOOLS -->
+<section class="category-section" id="pdf-tools">
 
-            <div class="container hero-content">
+    <div class="container category-content">
 
-                <div class="hero-badge">
-                    <span class="badge-dot"></span>
-                    FREE ONLINE FILE CONVERTER
-                </div>
+        <div class="category-icon pdf-category">
+            PDF
+        </div>
 
-                <h1>
-                    Convert Your Files.
-                    <span class="gradient-text">Simplify Your Life.</span>
-                </h1>
+        <div>
 
-                <p class="hero-description">
-                    Convert, compress, and manage your PDF and image
-                    files easily. Fast, simple, and free to use.
-                </p>
+            <span class="section-label">
+                DOCUMENT TOOLS
+            </span>
 
-                <div class="search-box">
-                    <span class="search-icon">⌕</span>
-
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Search PDF, JPG, PNG tools..."
-                    >
-
-                    <button id="searchButton">
-                        Search
-                    </button>
-                </div>
-
-                <div class="hero-features">
-                    <span>✓ Free to use</span>
-                    <span>✓ Easy to use</span>
-                    <span>✓ No registration</span>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- POPULAR TOOLS -->
-        <section class="tools-section" id="tools">
-
-            <div class="container">
-
-                <div class="section-heading">
-                    <div>
-                        <span class="section-label">GET STARTED</span>
-                        <h2>Popular Tools</h2>
-                        <p>Everything you need to manage your files.</p>
-                    </div>
-
-                    <span class="tools-count">06 TOOLS</span>
-                </div>
-
-
-                <div class="tools-grid">
-
-                    <a href="tools/jpg-to-pdf.html"
-                       class="tool-card"
-                       data-name="jpg to pdf image converter">
-
-                        <div class="tool-icon icon-red">JPG</div>
-                        <h3>JPG to PDF</h3>
-                        <p>Convert JPG images into PDF documents.</p>
-                        <span class="tool-arrow">↗</span>
-
-                    </a>
-
-
-                    <a href="tools/pdf-to-jpg.html"
-                       class="tool-card"
-                       data-name="pdf to jpg image converter">
-
-                        <div class="tool-icon icon-purple">PDF</div>
-                        <h3>PDF to JPG</h3>
-                        <p>Convert PDF pages into JPG images.</p>
-                        <span class="tool-arrow">↗</span>
-
-                    </a>
-
-
-                    <a href="tools/png-to-jpg.html"
-                       class="tool-card"
-                       data-name="png to jpg image converter">
-
-                        <div class="tool-icon icon-blue">PNG</div>
-                        <h3>PNG to JPG</h3>
-                        <p>Convert PNG images into JPG format.</p>
-                        <span class="tool-arrow">↗</span>
-
-                    </a>
-
-
-                    <a href="tools/jpg-to-png.html"
-                       class="tool-card"
-                       data-name="jpg to png image converter">
-
-                        <div class="tool-icon icon-orange">JPG</div>
-                        <h3>JPG to PNG</h3>
-                        <p>Convert JPG images into PNG format.</p>
-                        <span class="tool-arrow">↗</span>
-
-                    </a>
-
-
-                    <a href="tools/compress-pdf.html"
-                       class="tool-card"
-                       data-name="compress pdf reduce pdf size">
-
-                        <div class="tool-icon icon-green">PDF</div>
-                        <h3>Compress PDF</h3>
-                        <p>Reduce PDF file size more easily.</p>
-                        <span class="tool-arrow">↗</span>
-
-                    </a>
-
-
-                    <a href="tools/compress-image.html"
-                       class="tool-card"
-                       data-name="compress image jpg png">
-
-                        <div class="tool-icon icon-pink">IMG</div>
-                        <h3>Compress Image</h3>
-                        <p>Reduce image size while maintaining quality.</p>
-                        <span class="tool-arrow">↗</span>
-
-                    </a>
-
-                </div>
-
-                <p class="no-results" id="noResults">
-                    No tools found. Try another keyword.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- PDF TOOLS -->
-        <section class="category-section" id="pdf-tools">
-
-            <div class="container category-content">
-
-                <div class="category-icon pdf-category">PDF</div>
-
-                <div>
-                    <span class="section-label">DOCUMENT TOOLS</span>
-                    <h2>Everything for your PDF files</h2>
-
-                    <p>
-                        Manage your PDF documents with simple
-                        and convenient online tools.
-                    </p>
-
-                    <a href="#tools" class="text-link">
-                        Explore PDF Tools →
-                    </a>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- IMAGE TOOLS -->
-        <section class="category-section image-section" id="image-tools">
-
-            <div class="container category-content">
-
-                <div class="category-icon image-category">IMG</div>
-
-                <div>
-                    <span class="section-label">IMAGE TOOLS</span>
-                    <h2>Make your images better</h2>
-
-                    <p>
-                        Convert, resize, and compress your images
-                        quickly and easily.
-                    </p>
-
-                    <a href="#tools" class="text-link">
-                        Explore Image Tools →
-                    </a>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ABOUT -->
-        <section class="about-section" id="about">
-
-            <div class="container about-content">
-
-                <span class="section-label">WHY AALDIOS CONVERT?</span>
-
-                <h2>Simple tools.<br>
-                    <span class="gradient-text">Better productivity.</span>
-                </h2>
-
-                <p>
-                    Aaldios Convert makes file conversion simple
-                    and accessible for everyone.
-                </p>
-
-                <div class="about-features">
-                    <div>⚡ Easy to use</div>
-                    <div>🔒 Privacy focused</div>
-                    <div>🌐 Online access</div>
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer class="footer">
-
-        <div class="container footer-content">
-
-            <a href="#" class="logo">
-                <span class="logo-icon">A</span>
-                <span>Aaldios<span class="logo-blue">Convert</span></span>
-            </a>
+            <h2>Everything for your PDF files</h2>
 
             <p>
-                Free online PDF and image converter.
+                Manage your PDF documents with simple
+                and convenient online tools.
             </p>
 
-            <div class="footer-links">
-                <a href="about.html">About</a>
-                <a href="privacy-policy.html">Privacy Policy</a>
-                <a href="terms.html">Terms</a>
-                <a href="contact.html">Contact</a>
-            </div>
-
-            <div class="copyright">
-                © 2026 Aaldios Convert. All rights reserved.
-            </div>
+            <a href="#tools" class="text-link">
+                Explore PDF Tools →
+            </a>
 
         </div>
 
-    </footer>
+    </div>
+
+</section>
 
 
-    <!-- GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+<!-- IMAGE TOOLS -->
+<section class="category-section image-section" id="image-tools">
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"></script>
+    <div class="container category-content">
 
-    <script src="assets/js/main.js"></script>
+        <div class="category-icon image-category">
+            IMG
+        </div>
+
+        <div>
+
+            <span class="section-label">
+                IMAGE TOOLS
+            </span>
+
+            <h2>Make your images better</h2>
+
+            <p>
+                Convert, resize, and compress your images
+                quickly and easily.
+            </p>
+
+            <a href="#tools" class="text-link">
+                Explore Image Tools →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+
+    <div class="container about-content">
+
+        <span class="section-label">
+            WHY AALDIOS CONVERT?
+        </span>
+
+        <h2>
+            Simple tools.
+            <span class="gradient-text">
+                Better productivity.
+            </span>
+        </h2>
+
+        <p>
+            Aaldios Convert makes file conversion simple
+            and accessible for everyone.
+        </p>
+
+        <div class="about-features">
+
+            <div>⚡ Easy to use</div>
+            <div>🔒 Privacy focused</div>
+            <div>🌐 Online access</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <a href="#" class="logo">
+            <span class="logo-icon">A</span>
+            <span>Aaldios <span class="logo-blue">Convert</span></span>
+        </a>
+
+        <p>
+            Free online PDF and image converter.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="about.html">About</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Aaldios Convert. All rights reserved.
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"></script>
+
+<script src="assets/js/main.js"></script>
 
 </body>
 </html>
