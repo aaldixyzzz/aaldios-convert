@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+
+<html lang="id"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PDF to JPG Converter Free - Aaldios Convert</title>
+
+<meta name="description" content="Convert PDF to JPG online for free. Easy, fast and secure PDF to image converter.">
+
+<meta name="theme-color" content="#ffffff">
+
+<link rel="canonical" href="https://aaldios.my.id/tools/pdf-to-jpg.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<style>
+    
+  /* =================================
+   AALDIOS CONVERT - PDF TO JPG
+   PART 2/4 - CSS
+================================= */
+
+:root {
+    --primary: #2563eb;
+    --dark: #172033;
+    --gray: #64748b;
+    --border: #e8edf5;
+    --light: #f8faff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark);
+    background: white;
+    margin: 0;
+}
+
+
+/* MAIN */
+
+.converter-page {
+    min-height: 80vh;
+    padding: 55px 0 90px;
+    background: var(--light);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+/* HEADER */
+
+.converter-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.converter-header h1 {
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin: 15px 0;
+}
+
+.converter-header p {
+    max-width: 550px;
+    margin: auto;
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.gradient-text {
+    display: inline;
+    background: linear-gradient(100deg, #2563eb, #7c3aed);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+
+/* CONVERTER BOX */
+
+.converter-box {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(37, 99, 235, .05);
+}
+
+
+/* UPLOAD */
+
+.drop-zone {
+    min-height: 240px;
+    border: 2px dashed #bfdbfe;
+    background: #f8fbff;
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    text-align: center;
+    padding: 25px;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.drop-zone:hover,
+.drop-zone.active {
+    border-color: var(--primary);
+    background: #eff6ff;
+}
+
+.upload-icon {
+    width: 65px;
+    height: 65px;
+
+    display: grid;
+    place-items: center;
+
+    background: #fee2e2;
+    color: #dc2626;
+
+    border-radius: 17px;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    margin-bottom: 18px;
+}
+
+.drop-zone h3 {
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.drop-zone p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.upload-button {
+    display: inline-block;
+    margin-top: 15px;
+
+    padding: 13px 24px;
+
+    background: var(--primary);
+    color: white;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.upload-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+#fileInput {
+    display: none;
+}
+
+.upload-limit {
+    display: block;
+    margin-top: 15px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+
+/* FILE INFO */
+
+.file-info {
+    display: none;
+    align-items: center;
+    gap: 14px;
+
+    margin-top: 20px;
+    padding: 15px;
+
+    background: #eff6ff;
+    border-radius: 10px;
+}
+
+.file-icon {
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    background: #fee2e2;
+    color: #dc2626;
+
+    border-radius: 9px;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.file-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.file-details strong {
+    display: block;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.file-details span {
+    display: block;
+    margin-top: 5px;
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.remove-file {
+    border: none;
+    background: #fee2e2;
+    color: #dc2626;
+
+    padding: 10px 13px;
+
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* PAGE SECTION */
+
+.page-section {
+    display: none;
+    margin-top: 35px;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.page-heading h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.page-heading span {
+    display: block;
+    margin-top: 6px;
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.page-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.page-controls button {
+    padding: 9px 12px;
+
+    border: 1px solid var(--border);
+    background: white;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.page-controls button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+
+/* PAGE GRID */
+
+.page-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.page-card {
+    padding: 10px;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    background: white;
+
+    cursor: pointer;
+    transition: .25s;
+}
+
+.page-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, .05);
+}
+
+.page-card.selected {
+    border: 2px solid var(--primary);
+    background: #f8fbff;
+}
+
+.page-card canvas {
+    display: block;
+    width: 100%;
+    height: 175px;
+
+    object-fit: contain;
+
+    background: #f1f5f9;
+    border-radius: 6px;
+}
+
+.page-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 2px 2px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.page-card input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+
+/* SETTINGS */
+
+.settings {
+    margin-top: 30px;
+    padding: 22px;
+    background: #f8faff;
+    border-radius: 12px;
+}
+
+.settings h3 {
+    margin: 0 0 22px;
+    font-size: 15px;
+}
+
+.setting-item label {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#qualityValue {
+    color: var(--primary);
+}
+
+.setting-item input {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.setting-item p {
+    color: var(--gray);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* CONVERT BUTTON */
+
+.convert-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--primary);
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.convert-button:hover:not(:disabled) {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.convert-button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+
+/* PROGRESS */
+
+.progress-area {
+    display: none;
+    margin-top: 25px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+
+    overflow: hidden;
+
+    background: #e2e8f0;
+    border-radius: 20px;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+
+    background: var(--primary);
+
+    transition: width .2s;
+}
+
+#statusText {
+    margin-top: 12px;
+    color: var(--gray);
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* MESSAGE */
+
+.message {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.message.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.message.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* DOWNLOAD */
+
+.download-area {
+    display: none;
+    margin-top: 25px;
+}
+
+.download-area h3 {
+    font-size: 17px;
+}
+
+.download-area p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+.download-all {
+    display: block;
+    width: 100%;
+
+    margin-top: 20px;
+    padding: 15px;
+
+    text-align: center;
+
+    background: #16a34a;
+    color: white;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+    transition: .3s;
+}
+
+.download-all:hover {
+    background: #15803d;
+}
+
+.download-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.download-item {
+    padding: 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    text-align: center;
+
+    color: var(--primary);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+
+/* PRIVACY */
+
+.privacy-note {
+    margin-top: 25px;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+    line-height: 1.8;
+
+    text-align: center;
+}
+
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+
+    .converter-page {
+        padding: 35px 0 65px;
+    }
+
+    .converter-box {
+        padding: 18px;
+    }
+
+    .converter-header h1 {
+        font-size: 34px;
+    }
+
+    .page-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .page-card canvas {
+        height: 145px;
+    }
+
+    .page-controls button {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .download-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width: 380px) {
+
+    .converter-header h1 {
+        font-size: 29px;
+    }
+
+    .converter-box {
+        padding: 13px;
+    }
+
+    .page-card {
+        padding: 7px;
+    }
+
+    .page-card canvas {
+        height: 125px;
+    }
+
+}
+  
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar"> <div class="container nav-content">
+
+    <a href="../index.html" class="logo">
+        <span class="logo-mark">a.</span>
+        <span class="logo-name">
+            Aaldios<span>Convert</span>
+        </span>
+    </a>
+
+    <a href="../index.html" class="nav-button">
+        ← Home
+    </a>
+
+</div>
+
+
+</header>
+
+<!-- MAIN CONTENT -->
+
+<main class="converter-page">
+
+<div class="container">
+
+    <a href="../index.html" class="back-link">
+        ← Back to Home
+    </a>
+
+
+    <!-- PAGE HEADER -->
+
+    <section class="converter-header">
+
+        <span class="section-label">
+            FREE ONLINE PDF TOOL
+        </span>
+
+        <h1>
+            PDF to <span class="gradient-text">JPG Converter</span>
+        </h1>
+
+        <p>
+            Convert PDF pages into high-quality JPG images.
+            Simple, fast and free.
+        </p>
+
+    </section>
+
+
+    <!-- CONVERTER BOX -->
+
+    <section class="converter-box">
+
+        <!-- UPLOAD AREA -->
+
+        <div class="drop-zone" id="dropZone">
+
+            <div class="upload-icon">
+                PDF
+            </div>
+
+            <h3>Drop your PDF file here</h3>
+
+            <p>
+                or click the button below to browse files
+            </p>
+
+            <label for="fileInput" class="upload-button">
+                Select PDF File
+            </label>
+
+            <input
+                type="file"
+                id="fileInput"
+                accept=".pdf,application/pdf"
+            >
+
+            <span class="upload-limit">
+                Maximum file size: 30 MB
+            </span>
+
+        </div>
+
+
+        <!-- FILE INFORMATION -->
+
+        <div class="file-info" id="fileInfo">
+
+            <div class="file-icon">
+                PDF
+            </div>
+
+            <div class="file-details">
+
+                <strong id="fileName">
+                    document.pdf
+                </strong>
+
+                <span id="fileSize">
+                    0 MB
+                </span>
+
+            </div>
+
+            <button
+                type="button"
+                class="remove-file"
+                id="removeFile"
+            >
+                Remove
+            </button>
+
+        </div>
+
+
+        <!-- PAGE PREVIEW -->
+
+        <div class="page-section" id="pageSection">
+
+            <div class="page-heading">
+
+                <div>
+                    <h3>Select PDF Pages</h3>
+
+                    <span id="pageCount">
+                        0 pages selected
+                    </span>
+                </div>
+
+                <div class="page-controls">
+
+                    <button id="selectAll" type="button">
+                        Select All
+                    </button>
+
+                    <button id="selectNone" type="button">
+                        Deselect All
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="page-grid" id="pageGrid">
+
+                <!-- PDF PREVIEWS WILL APPEAR HERE -->
+
+            </div>
+
+        </div>
+
+
+        <!-- SETTINGS -->
+
+        <div class="settings" id="settings">
+
+            <h3>Conversion Settings</h3>
+
+            <div class="setting-item">
+
+                <label for="quality">
+                    JPG Quality
+
+                    <span id="qualityValue">
+                        85%
+                    </span>
+                </label>
+
+                <input
+                    type="range"
+                    id="quality"
+                    min="40"
+                    max="100"
+                    value="85"
+                >
+
+                <p>
+                    Higher quality produces larger image files.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONVERT BUTTON -->
+
+        <button
+            type="button"
+            class="convert-button"
+            id="convertButton"
+            disabled
+        >
+            Convert to JPG →
+        </button>
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress-area" id="progressArea">
+
+            <div class="progress-track">
+
+                <div
+                    class="progress-fill"
+                    id="progressFill"
+                ></div>
+
+            </div>
+
+            <p id="statusText">
+                Preparing conversion...
+            </p>
+
+        </div>
+
+
+        <!-- MESSAGE -->
+
+        <div
+            class="message"
+            id="message"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+
+        <!-- DOWNLOAD AREA -->
+
+        <div class="download-area" id="downloadArea">
+
+            <h3>Conversion Complete!</h3>
+
+            <p>
+                Your JPG images are ready to download.
+            </p>
+
+            <a
+                href="#"
+                id="downloadAll"
+                class="download-all"
+            >
+                ↓ Download All Images (ZIP)
+            </a>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDF to JPG Converter - Aaldios Convert</title>
+
+    <meta name="description" content="Convert PDF to JPG online for free with Aaldios Convert.">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="canonical" href="https://aaldios.my.id/tools/pdf-to-jpg.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        /* CSS PART 2 */
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+    <div class="container nav-content">
+
+        <a href="../index.html" class="logo">
+            <span class="logo-mark">a.</span>
+            <span class="logo-name">
+                Aaldios<span>Convert</span>
+            </span>
+        </a>
+
+        <a href="../index.html" class="nav-button">
+            ← Home
+        </a>
+
+    </div>
+</header>
+
+
+<!-- MAIN -->
+
+<main class="converter-page">
+
+    <div class="container">
+
+        <a href="../index.html" class="back-link">
+            ← Back to Home
+        </a>
+
+        <!-- HEADER -->
+
+        <section class="converter-header">
+
+            <span class="section-label">
+                FREE ONLINE PDF TOOL
+            </span>
+
+            <h1>
+                PDF to <span class="gradient-text">JPG Converter</span>
+            </h1>
+
+            <p>
+                Convert PDF pages into high-quality JPG images.
+                Simple, fast and free.
+            </p>
+
+        </section>
+
+
+        <!-- CONVERTER -->
+
+        <section class="converter-box">
+
+            <!-- UPLOAD -->
+
+            <div class="drop-zone" id="dropZone">
+
+                <div class="upload-icon">
+                    PDF
+                </div>
+
+                <h3>Drop your PDF file here</h3>
+
+                <p>
+                    Or select a PDF file from your device.
+                </p>
+
+                <label for="fileInput" class="upload-button">
+                    Select PDF File
+                </label>
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".pdf,application/pdf"
+                >
+
+                <span class="upload-limit">
+                    Maximum file size: 30 MB
+                </span>
+
+            </div>
+
+
+            <!-- FILE INFORMATION -->
+
+            <div class="file-info" id="fileInfo">
+
+                <div class="file-icon">
+                    PDF
+                </div>
+
+                <div class="file-details">
+
+                    <strong id="fileName">
+                        document.pdf
+                    </strong>
+
+                    <span id="fileSize">
+                        0 MB
+                    </span>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="remove-file"
+                    id="removeFile"
+                >
+                    Remove
+                </button>
+
+            </div>
+
+
+            <!-- PAGE PREVIEW -->
+
+            <div class="page-section" id="pageSection">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h3>Select PDF Pages</h3>
+
+                        <span id="pageCount">
+                            0 pages selected
+                        </span>
+                    </div>
+
+                    <div class="page-controls">
+
+                        <button id="selectAll" type="button">
+                            Select All
+                        </button>
+
+                        <button id="selectNone" type="button">
+                            Deselect All
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="page-grid" id="pageGrid"></div>
+
+            </div>
+
+
+            <!-- SETTINGS -->
+
+            <div class="settings" id="settings">
+
+                <h3>Conversion Settings</h3>
+
+                <div class="setting-item">
+
+                    <label for="quality">
+                        JPG Quality
+
+                        <span id="qualityValue">85%</span>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="quality"
+                        min="40"
+                        max="100"
+                        value="85"
+                    >
+
+                    <p>
+                        Higher quality produces larger image files.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONVERT BUTTON -->
+
+            <button
+                type="button"
+                class="convert-button"
+                id="convertButton"
+                disabled
+            >
+                Convert to JPG →
+            </button>
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress-area" id="progressArea">
+
+                <div class="progress-track">
+
+                    <div
+                        class="progress-fill"
+                        id="progressFill"
+                    ></div>
+
+                </div>
+
+                <p id="statusText">
+                    Preparing conversion...
+                </p>
+
+            </div>
+
+
+            <!-- MESSAGE -->
+
+            <div
+                class="message"
+                id="message"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+
+            <!-- DOWNLOAD -->
+
+            <div class="download-area" id="downloadArea">
+
+                <h3>Conversion Complete!</h3>
+
+                <p>
+                    Your JPG images are ready to download.
+                </p>
+
+                <a
+                    href="#"
+                    id="downloadAll"
+                    class="download-all"
+                >
+                    ↓ Download All Images (ZIP)
+                </a>
+
+                <div
+                    class="download-list"
+                    id="downloadList"
+                ></div>
+
+            </div>
+
+
+            <!-- PRIVACY -->
+
+            <div class="privacy-note">
+
+                🔒 Your files are processed directly in your browser.
+                We don't upload your documents to our server.
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <a href="../index.html" class="logo">
+
+            <span class="logo-mark">a.</span>
+
+            <span class="logo-name">
+                Aaldios<span>Convert</span>
+            </span>
+
+        </a>
+
+        <p>
+            Free online PDF and image converter.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="../index.html">Home</a>
+
+            <a href="../privacy-policy.html">
+                Privacy Policy
+            </a>
+
+            <a href="../contact.html">
+                Contact
+            </a>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Aaldios Convert. All rights reserved.
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- PDF.JS LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<!-- JSZIP LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!-- GSAP ANIMATION -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+
+
+<script>
+
+// =====================================
+// AALDIOS CONVERT
+// PDF TO JPG - PART 3/4
+// PDF LOADER & PAGE PREVIEW
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const fileInput = document.getElementById("fileInput");
+    const dropZone = document.getElementById("dropZone");
+
+    const fileInfo = document.getElementById("fileInfo");
+    const fileName = document.getElementById("fileName");
+    const fileSize = document.getElementById("fileSize");
+
+    const pageSection = document.getElementById("pageSection");
+    const pageGrid = document.getElementById("pageGrid");
+    const pageCount = document.getElementById("pageCount");
+
+    const selectAll = document.getElementById("selectAll");
+    const selectNone = document.getElementById("selectNone");
+
+    const quality = document.getElementById("quality");
+    const qualityValue = document.getElementById("qualityValue");
+
+    const convertButton = document.getElementById("convertButton");
+
+    const progressArea = document.getElementById("progressArea");
+    const progressFill = document.getElementById("progressFill");
+    const statusText = document.getElementById("statusText");
+
+    const message = document.getElementById("message");
+
+    const downloadArea = document.getElementById("downloadArea");
+    const downloadAll = document.getElementById("downloadAll");
+    const downloadList = document.getElementById("downloadList");
+
+    const removeFile = document.getElementById("removeFile");
+
+
+    // VARIABLES
+
+    let pdfDocument = null;
+    let selectedPages = new Set();
+    let results = [];
+    let zipURL = null;
+    let loading = false;
+
+    const MAX_FILE_SIZE = 30 * 1024 * 1024;
+    const MAX_PAGES = 50;
+
+
+    // PDF.JS WORKER
+
+    if (window.pdfjsLib) {
+
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    }
+
+
+    // OPEN FILE PICKER
+
+    dropZone.addEventListener("click", function () {
+        fileInput.click();
+    });
+
+
+    fileInput.addEventListener("click", function (event) {
+        event.stopPropagation();
+    });
+
+
+    fileInput.addEventListener("change", function (event) {
+
+        const file = event.target.files[0];
+
+        if (file) {
+            loadPDF(file);
+        }
+
+        fileInput.value = "";
+
+    });
+
+
+    // DRAG AND DROP
+
+    ["dragenter", "dragover"].forEach(function (eventName) {
+
+        dropZone.addEventListener(eventName, function (event) {
+
+            event.preventDefault();
+            dropZone.classList.add("active");
+
+        });
+
+    });
+
+
+    ["dragleave", "drop"].forEach(function (eventName) {
+
+        dropZone.addEventListener(eventName, function (event) {
+
+            event.preventDefault();
+            dropZone.classList.remove("active");
+
+        });
+
+    });
+
+
+    dropZone.addEventListener("drop", function (event) {
+
+        const file = event.dataTransfer.files[0];
+
+        if (file) {
+            loadPDF(file);
+        }
+
+    });
+
+
+    // QUALITY CONTROL
+
+    quality.addEventListener("input", function () {
+
+        qualityValue.textContent = quality.value + "%";
+
+        clearResults();
+
+    });
+
+
+    // SELECT ALL
+
+    selectAll.addEventListener("click", function () {
+
+        if (!pdfDocument) return;
+
+        selectedPages.clear();
+
+        for (let i = 1; i <= pdfDocument.numPages; i++) {
+            selectedPages.add(i);
+        }
+
+        updateSelection();
+        clearResults();
+
+    });
+
+
+    // DESELECT ALL
+
+    selectNone.addEventListener("click", function () {
+
+        selectedPages.clear();
+
+        updateSelection();
+        clearResults();
+
+    });
+
+
+    // LOAD PDF
+
+    async function loadPDF(file) {
+
+        if (loading) return;
+
+        if (
+            file.type !== "application/pdf" &&
+            !file.name.toLowerCase().endsWith(".pdf")
+        ) {
+
+            showMessage("Please select a valid PDF file.", "error");
+            return;
+
+        }
+
+
+        if (file.size > MAX_FILE_SIZE) {
+
+            showMessage("Maximum file size is 30 MB.", "error");
+            return;
+
+        }
+
+
+        if (file.size === 0) {
+
+            showMessage("This file is empty.", "error");
+            return;
+
+        }
+
+
+        if (!window.pdfjsLib) {
+
+            showMessage(
+                "PDF library failed to load. Check your internet connection.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        loading = true;
+        convertButton.disabled = true;
+
+        await resetDocument();
+
+        showMessage("Loading PDF document...", "success");
+
+
+        try {
+
+            const buffer = await file.arrayBuffer();
+
+            const pdf = await pdfjsLib.getDocument({
+                data: new Uint8Array(buffer)
+            }).promise;
+
+
+            if (pdf.numPages > MAX_PAGES) {
+
+                await pdf.destroy();
+
+                showMessage(
+                    "Maximum 50 pages per PDF. Please use a smaller document.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            pdfDocument = pdf;
+
+            fileName.textContent = file.name;
+
+            fileSize.textContent =
+                (file.size / 1024 / 1024).toFixed(2) + " MB";
+
+            fileInfo.style.display = "flex";
+
+            pageSection.style.display = "block";
+
+
+            selectedPages.clear();
+
+            for (let i = 1; i <= pdf.numPages; i++) {
+                selectedPages.add(i);
+            }
+
+
+            renderPageCards();
+
+            message.className = "message";
+
+            convertButton.disabled = false;
+
+
+            // GSAP ANIMATION
+
+            if (window.gsap) {
+
+                gsap.from(".page-card", {
+
+                    y: 20,
+                    opacity: 0,
+
+                    duration: 0.4,
+
+                    stagger: 0.04,
+
+                    ease: "power2.out"
+
+                });
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            await resetDocument();
+
+            showMessage(
+                "Unable to read this PDF. The file may be damaged or password-protected.",
+                "error"
+            );
+
+        } finally {
+
+            loading = false;
+
+        }
+
+    }
+
+
+    // RENDER PAGE CARDS
+
+    function renderPageCards() {
+
+        pageGrid.innerHTML = "";
+
+        for (let i = 1; i <= pdfDocument.numPages; i++) {
+
+            const card = document.createElement("div");
+
+            card.className = "page-card selected";
+
+
+            const canvas = document.createElement("canvas");
+
+
+            const footer = document.createElement("div");
+
+            footer.className = "page-card-footer";
+
+
+            const label = document.createElement("span");
+
+            label.textContent = "Page " + i;
+
+
+            const checkbox = document.createElement("input");
+
+            checkbox.type = "checkbox";
+
+            checkbox.checked = true;
+
+            checkbox.setAttribute(
+                "aria-label",
+                "Select page " + i
+            );
+
+
+            checkbox.addEventListener("click", function (event) {
+
+                event.stopPropagation();
+
+            });
+
+
+            checkbox.addEventListener("change", function () {
+
+                togglePage(i, checkbox.checked);
+
+            });
+
+
+            card.addEventListener("click", function (event) {
+
+                if (event.target === checkbox) return;
+
+                checkbox.checked = !checkbox.checked;
+
+                togglePage(i, checkbox.checked);
+
+            });
+
+
+            footer.append(label, checkbox);
+
+            card.append(canvas, footer);
+
+            pageGrid.appendChild(card);
+
+
+            renderPreview(i, canvas);
+
+        }
+
+        updateSelection();
+
+    }
+
+
+    // RENDER PDF PREVIEW
+
+    async function renderPreview(pageNumber, canvas) {
+
+        if (!pdfDocument) return;
+
+        try {
+
+            const page = await pdfDocument.getPage(pageNumber);
+
+            const viewport = page.getViewport({
+                scale: 0.45
+            });
+
+
+            const context = canvas.getContext("2d");
+
+            canvas.width = Math.ceil(viewport.width);
+
+            canvas.height = Math.ceil(viewport.height);
+
+
+            await page.render({
+
+                canvasContext: context,
+
+                viewport: viewport
+
+            }).promise;
+
+
+            page.cleanup();
+
+        } catch (error) {
+
+            console.error(
+                "Preview error:",
+                error
+            );
+
+        }
+
+    }
+
+
+    // TOGGLE PAGE
+
+    function togglePage(number, checked) {
+
+        if (checked) {
+
+            selectedPages.add(number);
+
+        } else {
+
+            selectedPages.delete(number);
+
+        }
+
+        updateSelection();
+
+        clearResults();
+
+    }
+
+
+    // UPDATE SELECTION
+
+    function updateSelection() {
+
+        const cards = pageGrid.querySelectorAll(".page-card");
+
+        cards.forEach(function (card, index) {
+
+            const number = index + 1;
+
+            const checked = selectedPages.has(number);
+
+            card.classList.toggle("selected", checked);
+
+            const checkbox = card.querySelector("input");
+
+            checkbox.checked = checked;
+
+        });
+
+
+        pageCount.textContent =
+            selectedPages.size + " pages selected";
+
+
+        convertButton.disabled =
+            selectedPages.size === 0 || !pdfDocument;
+
+    }
+
+
+    // CLEAR DOWNLOAD RESULTS
+
+    function clearResults() {
+
+        results.forEach(function (item) {
+
+            URL.revokeObjectURL(item.url);
+
+        });
+
+        results = [];
+
+
+        if (zipURL) {
+
+            URL.revokeObjectURL(zipURL);
+
+            zipURL = null;
+
+        }
+
+
+        downloadArea.style.display = "none";
+
+        downloadList.innerHTML = "";
+
+        downloadAll.removeAttribute("href");
+
+        message.className = "message";
+
+    }
+
+
+    // RESET DOCUMENT
+
+    async function resetDocument() {
+
+        if (pdfDocument) {
+
+            try {
+
+                await pdfDocument.destroy();
+
+            } catch (error) {
+
+                console.error(error);
+
+            }
+
+        }
+
+
+        pdfDocument = null;
+
+        selectedPages.clear();
+
+        clearResults();
+
+        pageGrid.innerHTML = "";
+
+        pageSection.style.display = "none";
+
+        fileInfo.style.display = "none";
+
+        convertButton.disabled = true;
+
+        progressArea.style.display = "none";
+
+    }
+
+
+    // REMOVE FILE
+
+    removeFile.addEventListener("click", async function () {
+
+        await resetDocument();
+
+        fileInput.value = "";
+
+        message.className = "message";
+
+    });
+
+
+    // SHOW MESSAGE
+
+    function showMessage(text, type) {
+
+        message.textContent = text;
+
+        message.className = "message " + type;
+
+    }
+
+      // =====================================
+    // PART 4/4
+    // PDF TO JPG CONVERTER
+    // DOWNLOAD + ZIP + GSAP
+    // =====================================
+
+
+    // CONVERT BUTTON
+
+    convertButton.addEventListener("click", async function () {
+
+        if (!pdfDocument || selectedPages.size === 0) {
+            return;
+        }
+
+        if (!window.JSZip) {
+
+            showMessage(
+                "ZIP library failed to load. Please refresh the page.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        convertButton.disabled = true;
+
+        clearResults();
+
+        progressArea.style.display = "block";
+
+        progressFill.style.width = "0%";
+
+
+        const pages = Array.from(selectedPages).sort(
+            function (a, b) {
+                return a - b;
+            }
+        );
+
+
+        const zip = new JSZip();
+
+
+        try {
+
+            const total = pages.length;
+
+
+            // LOOP SELECTED PAGES
+
+            for (let i = 0; i < total; i++) {
+
+                const pageNumber = pages[i];
+
+                statusText.textContent =
+                    "Converting page " +
+                    pageNumber +
+                    " of " +
+                    pdfDocument.numPages + "...";
+
+
+                // GET PDF PAGE
+
+                const page = await pdfDocument.getPage(pageNumber);
+
+
+                const originalViewport = page.getViewport({
+                    scale: 1
+                });
+
+
+                // LIMIT IMAGE DIMENSIONS
+
+                const scale = Math.min(
+                    2,
+                    3000 / Math.max(
+                        originalViewport.width,
+                        originalViewport.height
+                    )
+                );
+
+
+                const viewport = page.getViewport({
+                    scale: scale
+                });
+
+
+                // CREATE CANVAS
+
+                const canvas = document.createElement("canvas");
+
+                canvas.width = Math.ceil(viewport.width);
+
+                canvas.height = Math.ceil(viewport.height);
+
+
+                const context = canvas.getContext("2d", {
+                    alpha: false
+                });
+
+
+                // RENDER PDF PAGE
+
+                await page.render({
+
+                    canvasContext: context,
+
+                    viewport: viewport,
+
+                    background: "rgb(255,255,255)"
+
+                }).promise;
+
+
+                // CONVERT CANVAS TO JPG
+
+                const blob = await new Promise(function (resolve) {
+
+                    canvas.toBlob(
+
+                        resolve,
+
+                        "image/jpeg",
+
+                        Number(quality.value) / 100
+
+                    );
+
+                });
+
+
+                if (!blob) {
+
+                    throw new Error(
+                        "Failed to generate JPG image."
+                    );
+
+                }
+
+
+                // FILE NAME
+
+                const filename =
+                    "page-" +
+                    String(pageNumber).padStart(3, "0") +
+                    ".jpg";
+
+
+                // CREATE DOWNLOAD URL
+
+                const url = URL.createObjectURL(blob);
+
+
+                results.push({
+
+                    name: filename,
+
+                    url: url,
+
+                    blob: blob
+
+                });
+
+
+                // ADD IMAGE TO ZIP
+
+                zip.file(filename, blob);
+
+
+                // CLEAN CANVAS
+
+                canvas.width = 0;
+
+                canvas.height = 0;
+
+
+                page.cleanup();
+
+
+                // UPDATE PROGRESS
+
+                const percentage =
+                    ((i + 1) / total) * 85;
+
+
+                progressFill.style.width =
+                    percentage + "%";
+
+
+                // KEEP BROWSER RESPONSIVE
+
+                await new Promise(function (resolve) {
+
+                    setTimeout(resolve, 0);
+
+                });
+
+            }
+
+
+            // CREATE ZIP FILE
+
+            statusText.textContent =
+                "Creating ZIP file...";
+
+
+            const zipBlob = await zip.generateAsync({
+
+                type: "blob",
+
+                compression: "STORE"
+
+            }, function (metadata) {
+
+                progressFill.style.width =
+                    (85 + metadata.percent * 0.15) + "%";
+
+            });
+
+
+            // CREATE ZIP DOWNLOAD URL
+
+            zipURL = URL.createObjectURL(zipBlob);
+
+
+            downloadAll.href = zipURL;
+
+            downloadAll.download =
+                "aaldios-pdf-to-jpg.zip";
+
+
+            // SHOW DOWNLOAD AREA
+
+            downloadArea.style.display = "block";
+
+
+            renderDownloads();
+
+
+            // SUCCESS MESSAGE
+
+            showMessage(
+
+                "Success! " +
+                total +
+                " JPG images have been created.",
+
+                "success"
+
+            );
+
+
+            statusText.textContent =
+                "Conversion completed!";
+
+
+            progressFill.style.width = "100%";
+
+
+            // GSAP SUCCESS ANIMATION
+
+            if (window.gsap) {
+
+                gsap.from(".download-area", {
+
+                    y: 25,
+
+                    opacity: 0,
+
+                    duration: 0.7,
+
+                    ease: "power3.out"
+
+                });
+
+            }
+
+
+        } catch (error) {
+
+            console.error("Conversion error:", error);
+
+
+            showMessage(
+
+                "Conversion failed. Please try another PDF.",
+
+                "error"
+
+            );
+
+
+            statusText.textContent =
+                "Conversion failed.";
+
+
+            clearResults();
+
+
+        } finally {
+
+            convertButton.disabled =
+                selectedPages.size === 0;
+
+        }
+
+    });
+
+
+
+    // RENDER DOWNLOAD LINKS
+
+    function renderDownloads() {
+
+        downloadList.innerHTML = "";
+
+
+        results.forEach(function (item) {
+
+            const link = document.createElement("a");
+
+            link.className = "download-item";
+
+            link.href = item.url;
+
+            link.download = item.name;
+
+            link.textContent =
+                "↓ " + item.name;
+
+
+            downloadList.appendChild(link);
+
+        });
+
+    }
+
+
+
+    // GSAP PAGE ANIMATION
+
+    if (window.gsap) {
+
+        gsap.from(".converter-header", {
+
+            y: 30,
+
+            opacity: 0,
+
+            duration: 0.8,
+
+            ease: "power3.out"
+
+        });
+
+
+        gsap.from(".converter-box", {
+
+            y: 35,
+
+            opacity: 0,
+
+            duration: 0.8,
+
+            delay: 0.2,
+
+            ease: "power3.out"
+
+        });
+
+    }
+
+});
+</script>
+
+
+</body>
+</html>
+    
+      
