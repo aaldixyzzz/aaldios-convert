@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PNG to JPG Converter Free Online - Aaldios Convert</title>
+
+    <meta name="description" content="Convert PNG images to JPG online for free. Fast, secure and easy image converter with Aaldios Convert.">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="canonical" href="https://aaldios.my.id/tools/png-to-jpg.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+
+/* =====================================
+   AALDIOS CONVERT
+   PNG TO JPG - CSS
+===================================== */
+
+:root {
+    --primary: #2563eb;
+    --dark: #172033;
+    --gray: #64748b;
+    --border: #e8edf5;
+    --light: #f8faff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark);
+    background: white;
+    margin: 0;
+}
+
+
+/* MAIN */
+
+.converter-page {
+    min-height: 80vh;
+    padding: 55px 0 90px;
+    background: var(--light);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+/* HEADER */
+
+.converter-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.converter-header h1 {
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin: 15px 0;
+}
+
+.converter-header p {
+    max-width: 550px;
+    margin: auto;
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.gradient-text {
+    background: linear-gradient(100deg, #2563eb, #7c3aed);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+
+/* CONVERTER BOX */
+
+.converter-box {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(37, 99, 235, .05);
+}
+
+
+/* UPLOAD */
+
+.drop-zone {
+    min-height: 240px;
+    border: 2px dashed #bfdbfe;
+    background: #f8fbff;
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    text-align: center;
+    padding: 25px;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.drop-zone:hover,
+.drop-zone.active {
+    border-color: var(--primary);
+    background: #eff6ff;
+}
+
+.upload-icon {
+    width: 65px;
+    height: 65px;
+
+    display: grid;
+    place-items: center;
+
+    background: #dbeafe;
+    color: #2563eb;
+
+    border-radius: 17px;
+
+    font-size: 18px;
+    font-weight: 800;
+
+    margin-bottom: 18px;
+}
+
+.drop-zone h3 {
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.drop-zone p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.upload-button {
+    display: inline-block;
+    margin-top: 15px;
+
+    padding: 13px 24px;
+
+    background: var(--primary);
+    color: white;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.upload-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+#fileInput {
+    display: none;
+}
+
+.upload-limit {
+    display: block;
+    margin-top: 15px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+
+/* FILE INFO */
+
+.file-info {
+    display: none;
+    align-items: center;
+    gap: 14px;
+
+    margin-top: 20px;
+    padding: 15px;
+
+    background: #eff6ff;
+    border-radius: 10px;
+}
+
+.file-icon {
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    background: #dbeafe;
+    color: #2563eb;
+
+    border-radius: 9px;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.file-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.file-details strong {
+    display: block;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.file-details span {
+    display: block;
+    margin-top: 5px;
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.remove-file {
+    border: none;
+    background: #fee2e2;
+    color: #dc2626;
+
+    padding: 10px 13px;
+
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* PAGE SECTION */
+
+.page-section {
+    display: none;
+    margin-top: 35px;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.page-heading h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.page-heading span {
+    display: block;
+    margin-top: 6px;
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.page-controls button {
+    padding: 9px 12px;
+
+    border: 1px solid var(--border);
+    background: white;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* IMAGE GRID */
+
+.page-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.page-card {
+    position: relative;
+    padding: 10px;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    background: white;
+    transition: .25s;
+}
+
+.page-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, .05);
+}
+
+.page-card img {
+    display: block;
+    width: 100%;
+    height: 175px;
+
+    object-fit: contain;
+
+    background: #f1f5f9;
+    border-radius: 6px;
+}
+
+.page-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 2px 2px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.page-card-footer button {
+    border: none;
+    background: #fee2e2;
+    color: #dc2626;
+
+    padding: 6px 9px;
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+
+/* SETTINGS */
+
+.settings {
+    margin-top: 30px;
+    padding: 22px;
+    background: #f8faff;
+    border-radius: 12px;
+}
+
+.settings h3 {
+    margin: 0 0 22px;
+    font-size: 15px;
+}
+
+.setting-item {
+    margin-bottom: 20px;
+}
+
+.setting-item:last-child {
+    margin-bottom: 0;
+}
+
+.setting-item label {
+    display: block;
+    margin-bottom: 12px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.setting-item select {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    background: white;
+    color: var(--dark);
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.setting-item input {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.setting-item small {
+    display: block;
+    margin-top: 8px;
+    color: var(--gray);
+    font-size: 11px;
+}
+
+#qualityValue {
+    float: right;
+    color: var(--primary);
+}
+
+
+/* CONVERT BUTTON */
+
+.convert-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--primary);
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.convert-button:hover:not(:disabled) {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.convert-button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+
+/* PROGRESS */
+
+.progress-area {
+    display: none;
+    margin-top: 25px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+
+    overflow: hidden;
+
+    background: #e2e8f0;
+    border-radius: 20px;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+
+    background: var(--primary);
+    transition: width .2s;
+}
+
+#statusText {
+    margin-top: 12px;
+    color: var(--gray);
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* MESSAGE */
+
+.message {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.message.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.message.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* DOWNLOAD */
+
+.download-area {
+    display: none;
+    margin-top: 25px;
+}
+
+.download-area h3 {
+    font-size: 17px;
+}
+
+.download-area p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+.download-all {
+    display: block;
+    width: 100%;
+
+    margin-top: 20px;
+    padding: 15px;
+
+    text-align: center;
+
+    background: #16a34a;
+    color: white;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+.download-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.download-item {
+    display: block;
+    padding: 12px;
+
+    background: #f8faff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+
+/* PRIVACY */
+
+.privacy-note {
+    margin-top: 25px;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+    line-height: 1.8;
+
+    text-align: center;
+}
+
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+
+    .converter-page {
+        padding: 35px 0 65px;
+    }
+
+    .converter-box {
+        padding: 18px;
+    }
+
+    .converter-header h1 {
+        font-size: 34px;
+    }
+
+    .page-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .page-card img {
+        height: 145px;
+    }
+
+}
+
+
+@media(max-width: 380px) {
+
+    .converter-header h1 {
+        font-size: 29px;
+    }
+
+    .converter-box {
+        padding: 13px;
+    }
+
+    .page-card img {
+        height: 125px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="container nav-content">
+
+            <a href="../index.html" class="logo">
+
+                <span class="logo-mark">a.</span>
+
+                <span class="logo-name">
+                    Aaldios<span>Convert</span>
+                </span>
+
+            </a>
+
+            <a href="../index.html" class="nav-button">
+                ← Home
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="converter-page">
+
+        <div class="container">
+
+            <a href="../index.html" class="back-link">
+                ← Back to Home
+            </a>
+
+
+            <!-- HEADER -->
+
+            <section class="converter-header">
+
+                <span class="section-label">
+                    FREE ONLINE IMAGE TOOL
+                </span>
+
+                <h1>
+                    PNG to <span class="gradient-text">JPG Converter</span>
+                </h1>
+
+                <p>
+                    Convert PNG images into JPG format online.
+                    Fast, simple and completely free.
+                </p>
+
+            </section>
+
+
+            <!-- CONVERTER BOX -->
+
+            <section class="converter-box">
+
+
+                <!-- UPLOAD -->
+
+                <div class="drop-zone" id="dropZone">
+
+                    <div class="upload-icon">
+                        PNG
+                    </div>
+
+                    <h3>Drop your PNG images here</h3>
+
+                    <p>
+                        Or select images from your device.
+                    </p>
+
+                    <label for="fileInput" class="upload-button">
+                        Select PNG Images
+                    </label>
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        accept="image/png"
+                        multiple
+                    >
+
+                    <span class="upload-limit">
+                        PNG supported · Maximum 20 images
+                    </span>
+
+                </div>
+
+
+                <!-- FILE INFORMATION -->
+
+                <div class="file-info" id="fileInfo">
+
+                    <div class="file-icon">
+                        PNG
+                    </div>
+
+                    <div class="file-details">
+
+                        <strong id="fileName">
+                            0 images selected
+                        </strong>
+
+                        <span id="fileSize">
+                            0 MB
+                        </span>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="remove-file"
+                        id="removeFile"
+                    >
+                        Remove All
+                    </button>
+
+                </div>
+
+
+                <!-- IMAGE PREVIEW -->
+
+                <div class="page-section" id="pageSection">
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h3>Your Images</h3>
+
+                            <span id="pageCount">
+                                0 images
+                            </span>
+
+                        </div>
+
+                        <div class="page-controls">
+
+                            <button
+                                type="button"
+                                id="clearImages"
+                            >
+                                Clear All
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="page-grid" id="pageGrid"></div>
+
+                </div>
+
+
+                <!-- SETTINGS -->
+
+                <div class="settings" id="settings">
+
+                    <h3>Conversion Settings</h3>
+
+
+                    <!-- JPG QUALITY -->
+
+                    <div class="setting-item">
+
+                        <label for="quality">
+
+                            JPG Quality
+
+                            <span id="qualityValue">90%</span>
+
+                        </label>
+
+                        <input
+                            type="range"
+                            id="quality"
+                            min="10"
+                            max="100"
+                            value="90"
+                        >
+
+                        <small>
+                            Higher quality produces larger files.
+                        </small>
+
+                    </div>
+
+
+                    <!-- BACKGROUND -->
+
+                    <div class="setting-item">
+
+                        <label for="background">
+                            Background Color
+                        </label>
+
+                        <select id="background">
+
+                            <option value="white">
+                                White
+                            </option>
+
+                            <option value="black">
+                                Black
+                            </option>
+
+                            <option value="lightgray">
+                                Light Gray
+                            </option>
+
+                        </select>
+
+                        <small>
+                            Transparent PNG areas will use this color.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONVERT BUTTON -->
+
+                <button
+                    type="button"
+                    class="convert-button"
+                    id="convertButton"
+                    disabled
+                >
+
+                    Convert to JPG →
+
+                </button>
+
+
+                <!-- PROGRESS -->
+
+                <div class="progress-area" id="progressArea">
+
+                    <div class="progress-track">
+
+                        <div
+                            class="progress-fill"
+                            id="progressFill"
+                        ></div>
+
+                    </div>
+
+                    <p id="statusText">
+                        Preparing images...
+                    </p>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+
+                <div
+                    class="message"
+                    id="message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- DOWNLOAD -->
+
+                <div class="download-area" id="downloadArea">
+
+                    <h3>Conversion Completed!</h3>
+
+                    <p>
+                        Your JPG images are ready to download.
+                    </p>
+
+                    <a
+                        href="#"
+                        id="downloadAll"
+                        class="download-all"
+                    >
+                        ↓ Download All ZIP
+                    </a>
+
+                    <div
+                        class="download-list"
+                        id="downloadList"
+                    ></div>
+
+                </div>
+
+
+                <!-- PRIVACY -->
+
+                <div class="privacy-note">
+
+                    🔒 Your images are processed directly in your browser.
+                    We don't upload your files to our server.
+
+                </div>
+
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="../index.html" class="logo">
+
+                <span class="logo-mark">a.</span>
+
+                <span class="logo-name">
+                    Aaldios<span>Convert</span>
+                </span>
+
+            </a>
+
+            <p>
+                Free online PDF and image converter.
+            </p>
+
+            <div class="footer-links">
+
+                <a href="../index.html">Home</a>
+
+                <a href="../privacy-policy.html">
+                    Privacy Policy
+                </a>
+
+                <a href="../contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 Aaldios Convert. All rights reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+  <!-- ZIP LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script>
+
+// ======================================
+// AALDIOS CONVERT
+// PNG TO JPG - PART 3/4
+// UPLOAD + IMAGE PREVIEW
+// ======================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const fileInput = document.getElementById("fileInput");
+    const dropZone = document.getElementById("dropZone");
+
+    const fileInfo = document.getElementById("fileInfo");
+    const fileName = document.getElementById("fileName");
+    const fileSize = document.getElementById("fileSize");
+
+    const pageSection = document.getElementById("pageSection");
+    const pageGrid = document.getElementById("pageGrid");
+    const pageCount = document.getElementById("pageCount");
+
+    const removeFile = document.getElementById("removeFile");
+    const clearImages = document.getElementById("clearImages");
+
+    const quality = document.getElementById("quality");
+    const qualityValue = document.getElementById("qualityValue");
+
+    const background = document.getElementById("background");
+
+    const convertButton = document.getElementById("convertButton");
+
+    const progressArea = document.getElementById("progressArea");
+    const progressFill = document.getElementById("progressFill");
+    const statusText = document.getElementById("statusText");
+
+    const message = document.getElementById("message");
+
+    const downloadArea = document.getElementById("downloadArea");
+    const downloadAll = document.getElementById("downloadAll");
+    const downloadList = document.getElementById("downloadList");
+
+
+    // VARIABLES
+
+    let images = [];
+    let results = [];
+    let zipURL = null;
+    let converting = false;
+
+    const MAX_IMAGES = 20;
+    const MAX_FILE_SIZE = 10 * 1024 * 1024;
+    const MAX_TOTAL_SIZE = 50 * 1024 * 1024;
+
+
+    // FILE PICKER
+
+    dropZone.addEventListener("click", function () {
+
+        fileInput.click();
+
+    });
+
+
+    fileInput.addEventListener("click", function (event) {
+
+        event.stopPropagation();
+
+    });
+
+
+    fileInput.addEventListener("change", function (event) {
+
+        handleFiles(event.target.files);
+
+        fileInput.value = "";
+
+    });
+
+
+    // DRAG AND DROP
+
+    ["dragenter", "dragover"].forEach(function (eventName) {
+
+        dropZone.addEventListener(eventName, function (event) {
+
+            event.preventDefault();
+
+            dropZone.classList.add("active");
+
+        });
+
+    });
+
+
+    ["dragleave", "drop"].forEach(function (eventName) {
+
+        dropZone.addEventListener(eventName, function (event) {
+
+            event.preventDefault();
+
+            dropZone.classList.remove("active");
+
+        });
+
+    });
+
+
+    dropZone.addEventListener("drop", function (event) {
+
+        handleFiles(event.dataTransfer.files);
+
+    });
+
+
+    // HANDLE FILES
+
+    function handleFiles(files) {
+
+        const selectedFiles = Array.from(files);
+
+        const validFiles = selectedFiles.filter(function (file) {
+
+            return file.type === "image/png";
+
+        });
+
+
+        if (validFiles.length === 0) {
+
+            showMessage(
+                "Please select PNG images only.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        let added = 0;
+
+
+        for (const file of validFiles) {
+
+            if (images.length >= MAX_IMAGES) {
+
+                showMessage(
+                    "Maximum 20 images allowed.",
+                    "error"
+                );
+
+                break;
+
+            }
+
+
+            if (file.size > MAX_FILE_SIZE) {
+
+                showMessage(
+                    file.name + " exceeds the 10 MB limit.",
+                    "error"
+                );
+
+                continue;
+
+            }
+
+
+            const totalSize = images.reduce(function (total, image) {
+
+                return total + image.size;
+
+            }, 0);
+
+
+            if (totalSize + file.size > MAX_TOTAL_SIZE) {
+
+                showMessage(
+                    "Total image size cannot exceed 50 MB.",
+                    "error"
+                );
+
+                break;
+
+            }
+
+
+            const duplicate = images.some(function (image) {
+
+                return (
+                    image.name === file.name &&
+                    image.size === file.size &&
+                    image.lastModified === file.lastModified
+                );
+
+            });
+
+
+            if (duplicate) continue;
+
+
+            const imageURL = URL.createObjectURL(file);
+
+
+            images.push({
+
+                file: file,
+
+                name: file.name,
+
+                size: file.size,
+
+                lastModified: file.lastModified,
+
+                url: imageURL
+
+            });
+
+
+            added++;
+
+        }
+
+
+        if (added > 0) {
+
+            clearResults();
+
+            renderImages();
+
+            showMessage(
+                added + " PNG image(s) added successfully.",
+                "success"
+            );
+
+        }
+
+    }
+
+
+    // RENDER PREVIEW
+
+    function renderImages() {
+
+        pageGrid.innerHTML = "";
+
+
+        images.forEach(function (image, index) {
+
+            const card = document.createElement("div");
+
+            card.className = "page-card";
+
+
+            const preview = document.createElement("img");
+
+            preview.src = image.url;
+
+            preview.alt = image.name;
+
+            preview.loading = "lazy";
+
+
+            const footer = document.createElement("div");
+
+            footer.className = "page-card-footer";
+
+
+            const label = document.createElement("span");
+
+            label.textContent = "Image " + (index + 1);
+
+
+            const removeButton = document.createElement("button");
+
+            removeButton.type = "button";
+
+            removeButton.textContent = "Remove";
+
+
+            removeButton.addEventListener("click", function () {
+
+                removeImage(index);
+
+            });
+
+
+            footer.append(label, removeButton);
+
+            card.append(preview, footer);
+
+            pageGrid.appendChild(card);
+
+        });
+
+
+        updateInterface();
+
+
+        if (window.gsap) {
+
+            gsap.from(".page-card", {
+
+                y: 20,
+
+                opacity: 0,
+
+                duration: 0.4,
+
+                stagger: 0.05,
+
+                ease: "power2.out"
+
+            });
+
+        }
+
+    }
+
+
+    // REMOVE IMAGE
+
+    function removeImage(index) {
+
+        if (images[index]) {
+
+            URL.revokeObjectURL(images[index].url);
+
+            images.splice(index, 1);
+
+        }
+
+
+        clearResults();
+
+        renderImages();
+
+    }
+
+
+    // CLEAR ALL
+
+    function clearAllImages() {
+
+        if (converting) return;
+
+
+        images.forEach(function (image) {
+
+            URL.revokeObjectURL(image.url);
+
+        });
+
+
+        images = [];
+
+        clearResults();
+
+        renderImages();
+
+        fileInput.value = "";
+
+        message.className = "message";
+
+    }
+
+
+    removeFile.addEventListener("click", clearAllImages);
+
+    clearImages.addEventListener("click", clearAllImages);
+
+
+    // UPDATE INTERFACE
+
+    function updateInterface() {
+
+        const totalImages = images.length;
+
+
+        if (totalImages > 0) {
+
+            fileInfo.style.display = "flex";
+
+            pageSection.style.display = "block";
+
+
+            fileName.textContent =
+                totalImages + " PNG images selected";
+
+
+            const totalSize = images.reduce(function (total, image) {
+
+                return total + image.size;
+
+            }, 0);
+
+
+            fileSize.textContent =
+                (totalSize / 1024 / 1024).toFixed(2) + " MB";
+
+
+        } else {
+
+            fileInfo.style.display = "none";
+
+            pageSection.style.display = "none";
+
+        }
+
+
+        pageCount.textContent =
+            totalImages + " images";
+
+
+        convertButton.disabled =
+            totalImages === 0 || converting;
+
+    }
+
+
+    // QUALITY SLIDER
+
+    quality.addEventListener("input", function () {
+
+        qualityValue.textContent =
+            quality.value + "%";
+
+        clearResults();
+
+    });
+
+
+    background.addEventListener("change", clearResults);
+
+
+    // MESSAGE
+
+    function showMessage(text, type) {
+
+        message.textContent = text;
+
+        message.className = "message " + type;
+
+    }
+
+
+    // CLEAR RESULTS
+
+    function clearResults() {
+
+        results.forEach(function (result) {
+
+            URL.revokeObjectURL(result.url);
+
+        });
+
+
+        results = [];
+
+
+        if (zipURL) {
+
+            URL.revokeObjectURL(zipURL);
+
+            zipURL = null;
+
+        }
+
+
+        downloadArea.style.display = "none";
+
+        downloadAll.removeAttribute("href");
+
+        downloadList.innerHTML = "";
+
+    }
+
+
+    // ======================================
+// AALDIOS CONVERT
+// PNG TO JPG - PART 4/4
+// CONVERT + DOWNLOAD ZIP
+// ======================================
+
+convertButton.addEventListener("click", async function () {
+
+    if (images.length === 0 || converting) {
+        return;
+    }
+
+    if (!window.JSZip) {
+
+        showMessage(
+            "ZIP library failed to load. Please refresh the page.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    converting = true;
+
+    convertButton.disabled = true;
+
+    clearResults();
+
+    progressArea.style.display = "block";
+
+    progressFill.style.width = "0%";
+
+    const selectedImages = [...images];
+
+    const zip = new JSZip();
+
+    try {
+
+        const total = selectedImages.length;
+
+        const qualityValueNumber =
+            Number(quality.value) / 100;
+
+
+        // BACKGROUND COLOR
+
+        let bgColor = "#ffffff";
+
+        if (background.value === "black") {
+            bgColor = "#000000";
+        }
+
+        if (background.value === "lightgray") {
+            bgColor = "#eeeeee";
+        }
+
+
+        // PROCESS IMAGES
+
+        for (let i = 0; i < total; i++) {
+
+            const image = selectedImages[i];
+
+            statusText.textContent =
+                "Converting image " +
+                (i + 1) +
+                " of " +
+                total + "...";
+
+
+            // LOAD IMAGE
+
+            const imageElement = new Image();
+
+            imageElement.src = image.url;
+
+            await new Promise(function (resolve, reject) {
+
+                imageElement.onload = resolve;
+
+                imageElement.onerror = reject;
+
+            });
+
+
+            // CREATE CANVAS
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = imageElement.naturalWidth;
+
+            canvas.height = imageElement.naturalHeight;
+
+
+            const context = canvas.getContext("2d", {
+                alpha: false
+            });
+
+
+            // FILL BACKGROUND
+
+            context.fillStyle = bgColor;
+
+            context.fillRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+
+            // DRAW PNG IMAGE
+
+            context.drawImage(
+                imageElement,
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+
+            // CONVERT TO JPG
+
+            const blob = await new Promise(function (resolve) {
+
+                canvas.toBlob(
+
+                    resolve,
+
+                    "image/jpeg",
+
+                    qualityValueNumber
+
+                );
+
+            });
+
+
+            if (!blob) {
+
+                throw new Error(
+                    "Failed to convert image."
+                );
+
+            }
+
+
+            // FILE NAME
+
+            const originalName =
+                image.name.replace(/\.png$/i, "");
+
+            const filename =
+                originalName + ".jpg";
+
+
+            // CREATE DOWNLOAD URL
+
+            const url = URL.createObjectURL(blob);
+
+
+            results.push({
+
+                name: filename,
+
+                url: url,
+
+                blob: blob
+
+            });
+
+
+            // ADD TO ZIP
+
+            zip.file(filename, blob);
+
+
+            // CLEAN CANVAS
+
+            canvas.width = 0;
+
+            canvas.height = 0;
+
+
+            // UPDATE PROGRESS
+
+            const progress =
+                ((i + 1) / total) * 85;
+
+            progressFill.style.width =
+                progress + "%";
+
+
+            await new Promise(function (resolve) {
+
+                setTimeout(resolve, 0);
+
+            });
+
+        }
+
+
+        // CREATE ZIP
+
+        statusText.textContent =
+            "Creating ZIP file...";
+
+
+        const zipBlob = await zip.generateAsync({
+
+            type: "blob",
+
+            compression: "STORE"
+
+        }, function (metadata) {
+
+            progressFill.style.width =
+                (85 + metadata.percent * 0.15) + "%";
+
+        });
+
+
+        // CREATE ZIP URL
+
+        zipURL = URL.createObjectURL(zipBlob);
+
+
+        // SET DOWNLOAD BUTTON
+
+        downloadAll.href = zipURL;
+
+        downloadAll.download =
+            "aaldios-png-to-jpg.zip";
+
+
+        // SHOW DOWNLOAD AREA
+
+        renderDownloads();
+
+        downloadArea.style.display = "block";
+
+
+        // SUCCESS
+
+        progressFill.style.width = "100%";
+
+        statusText.textContent =
+            "Conversion completed!";
+
+
+        showMessage(
+
+            "Success! " +
+            total +
+            " PNG images converted to JPG.",
+
+            "success"
+
+        );
+
+
+        // GSAP ANIMATION
+
+        if (window.gsap) {
+
+            gsap.from(".download-area", {
+
+                y: 25,
+
+                opacity: 0,
+
+                duration: 0.7,
+
+                ease: "power3.out"
+
+            });
+
+        }
+
+
+    } catch (error) {
+
+        console.error("PNG conversion error:", error);
+
+        clearResults();
+
+        showMessage(
+
+            "Conversion failed. Please try another image.",
+
+            "error"
+
+        );
+
+        statusText.textContent =
+            "Conversion failed.";
+
+    } finally {
+
+        converting = false;
+
+        updateInterface();
+
+    }
+
+});
+
+
+// ======================================
+// RENDER DOWNLOAD LINKS
+// ======================================
+
+function renderDownloads() {
+
+    downloadList.innerHTML = "";
+
+
+    results.forEach(function (item) {
+
+        const link = document.createElement("a");
+
+        link.className = "download-item";
+
+        link.href = item.url;
+
+        link.download = item.name;
+
+        link.textContent =
+            "↓ " + item.name;
+
+
+        downloadList.appendChild(link);
+
+    });
+
+}
+
+
+// ======================================
+// GSAP PAGE ANIMATION
+// ======================================
+
+if (window.gsap) {
+
+    gsap.from(".converter-header", {
+
+        y: 30,
+
+        opacity: 0,
+
+        duration: 0.8,
+
+        ease: "power3.out"
+
+    });
+
+
+    gsap.from(".converter-box", {
+
+        y: 35,
+
+        opacity: 0,
+
+        duration: 0.8,
+
+        delay: 0.2,
+
+        ease: "power3.out"
+
+    });
+
+}
+
+});
+</script>
+
+</body>
+</html>
